@@ -15,10 +15,10 @@ def transform_step(data):
     return transform_data(data)
 @job
 def aids_pipeline():
-    data = load_step()
-    cleaned_data = clean_step(data)
-    save_step(transformed_data)
-    transformed_data = transform_step(cleaned_data)
+    cleaned_data = clean_step(load_step())
+    save_step(cleaned_data)
+    transform_step(cleaned_data)
 
-if __name__=="__main__":
-    aids_pipeline.execute_in_progress()
+if __name__ == "__main__":
+    result = aids_pipeline.execute_in_process()
+    print("Success:", result.success)

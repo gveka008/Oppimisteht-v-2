@@ -12,6 +12,7 @@ def load_data(file_path):
 def save_to_database(data):
     Base.metadata.create_all(engine)
     session = get_session()
+    session.query(AidsData).delete()
 
     for _, row in data.iterrows():
         aids_record = AidsData(
